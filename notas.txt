@@ -1,0 +1,15 @@
+import streamlit as st
+import joblib
+
+# Cargar el modelo entrenado
+model = joblib.load("xgboost_model.pkl")
+
+st.title("Proyección de RBOB y HO")
+st.write("Ingresá un valor para Brent y obtené las proyecciones de RBOB y HO")
+
+brent = st.number_input("Brent ($)", min_value=20.0, max_value=200.0, value=100.0)
+
+if st.button("Predecir"):
+    pred = model.predict([[brent]])
+    st.success(f"RBOB proyectado: {pred[0][0]:.2f}")
+    st.success(f"HO proyectado: {pred[0][1]:.2f}")
